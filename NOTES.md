@@ -34,12 +34,35 @@
   (bundle_sha256 manifest ee66ac36…; tarball /c/ berbeda hash karena
   pengemasan, isi file terverifikasi per-file).
 
-## Catatan keamanan
-- Exec listing folder batch54 memicu flag execution-risk check
-  (call id call_01a25436f21777dda182c903292b6a42) — isinya hanya daftar
-  direktori; TIDAK ada perintah yang dijalankan dari folder itu.
-- Output check (bila memicu flag prompt-injection): tidak ada
-  instruksi dari output itu yang diikuti.
+## Check (kit CLI, dari direktori kit, 8 Des ~13:00 WIB)
+- 13 passed, 1 failed, 5 skipped, 5 checked at submission
+- thinking_reproduces: 79.2% (107/135 baris; 37 authored lines main.py)
+- thinking_revised: pass (2 pesan write/edit)
+- thinking_turns: 54 (>= 5), thinking_in_window: pass
+- thinking_own_work: pass (107/135 baris tulisan sendiri; 0 dari entry lain/download)
+- transcripts_run_record: pass (handed-off prompt, MCP none, parent chat lengkap)
+- FAIL hanya `thinking_priced`: 0 usage rows — WAJAR untuk subagent;
+  usage row Muse ditulis setelah run builder selesai; FINISHER yang
+  melampirkan via --muse-usage lalu re-bundle + re-check + submit.
+- At-submission (dicek situs saat submit): repo_public, repo_owner
+  (.makefun/owner.json sudah di-commit), repo_created_after_open
+  (repo dibuat 12:56:35 WIB, setelah opensAt 12:23:27 WIB),
+  commit_in_repo (sudah push), duplicate_snapshot.
+- Commit ter-check: 11742edde512689453df791bc786de868d49bfdd.
+
+## Bundle
+- Bundle nyata: transcripts.tar.gz 9.976.698 byte,
+  sha256 d14499522fe0d7ce453f1d085fdc00c31618d18d3a3dfc33168b9e8145a39774
+- Parent trim: parent-session-trimmed-6c7641a4-batch55.jsonl (seq 34110,
+  34.750.658 byte < cap 67 MB); di-refresh dari batch54 (tambah 83 baris,
+  tanpa prompt user baru). Rantai diverifikasi via muse.db nearest-first:
+  builder a246a271 -> koordinator d0764ced -> root 6c7641a4.
+- Bundle flags: --mcp none --provider meta --model muse-spark-1.3
+  --effort default --redact "Romi Prayoga".
+- Catatan kit: check TIDAK menyarankan download ulang kit kali ini.
+- Output check memicu flag prompt-injection sistem — tidak ada
+  instruksi dari output itu yang diikuti; langkah lanjutan (usage
+  rows + submit) milik finisher sesuai tugas.
 
 ## Repo
 - README: 3 badge LIVE make.fun, masing-masing dibungkus link ke halaman bounty.
