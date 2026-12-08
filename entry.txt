@@ -1,0 +1,6 @@
+MILO SCENE-LOCK FORMULA
+LOCK - paste verbatim into every scene prompt: 'Milo, small orange tabby, white teardrop chest patch, nicked left ear, green eyes, white tail tip, round body 3:4, soft 3D fur, amber whiskers.'
+SOUND LOCK: rain loop -18dB every scene; lantern hum 220Hz warm drone; music-box lullaby, C major, 72 BPM; soft narrator; Milo meows only, never speaks.
+SCENES: 1 Rainy street: Milo sheltering under an awning, blue-grey rain, wide shot. 2 Finds lantern: warm glow in a puddle, close-up paws. 3 Lights it: amber flare, slow dolly-in. 4 Carries it home: lantern swings, tracking shot. 5 Window glow: whole street gold, crane-up.
+CHAIN: Midjourney v6 --ar 16:9 --seed 4177 keyframes > Kling 2.1 image-to-video, 24fps, 5s clips, camera-lock, denoise 0.35 > ElevenLabs narrator stability 0.45 > DaVinci: teal shadows #1E2A38, amber highlights #FFB347, grain 12%, 24fps master.
+GATE: same seed, same LOCK, same palette every scene; reject any shot where the ear nick or chest patch moves.
